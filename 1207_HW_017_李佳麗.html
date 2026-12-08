@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>極境漫遊・歐洲深度旅遊團</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/myall.css">
+
+</head>
+
+<body>
+
+    <!-- s01 頂部社群連結與極光快訊列 -->
+    <section id="s01">
+        <div class="container">
+            <div class="social-topbar">
+                <div class="d-none d-md-block">
+                    <i class="fa-solid fa-compass text-info me-2"></i>
+                    <span>2026-2027 冰島極光・挪威峽灣・瑞士阿爾卑斯深度遠征團 限量席次開放預約</span>
+                </div>
+                <div class="social-icons ms-auto">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-square-facebook"></i></a>
+                    <a href="#" aria-label="Threads"><i class="fa-brands fa-square-threads"></i></a>
+                    <a href="#" aria-label="X Twitter"><i class="fa-brands fa-square-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s02 懸浮毛玻璃導覽列 Navbar -->
+    <section id="s02">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-dark py-2">
+                <div class="container-fluid px-0">
+                    <a class="navbar-brand" href="#s03">
+                        <i class="fa-solid fa-earth-europe brand-logo-icon"></i>
+                        <div>
+                            <span class="brand-text-zh">極境漫遊・歐洲深度旅研所</span>
+                            <span class="brand-text-en">AURORA &amp; NORDIC EXPEDITIONS</span>
+                        </div>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#s03">
+                                    <i class="fa-solid fa-house-chimney me-1"></i>首頁
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#s04">
+                                    <i class="fa-solid fa-mountain-sun me-1"></i>品牌故事
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#s07">
+                                    <i class="fa-solid fa-user-astronaut me-1"></i>領隊陣容
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#s08">
+                                    <i class="fa-solid fa-route me-1"></i>極光行程
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#s09">
+                                    <i class="fa-solid fa-paper-plane me-1"></i>線上報名
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-nordic-register" data-bs-toggle="modal"
+                                data-bs-target="#registerModal">
+                                <i class="fa-solid fa-user-plus me-1"></i>旅人註冊
+                            </button>
+                            <button class="btn btn-nordic-login" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i>會員登入
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </section>
+
+    <!-- registerModal 旅人註冊彈窗 -->
+    <div class="modal fade nordic-modal" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel"
+        aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 fw-bold" id="registerModalLabel">
+                        <i class="fa-solid fa-passport me-2"></i>極境漫遊・旅人會員註冊
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="reg-username" class="form-label fw-bold">旅人帳號</label>
+                                <input type="text" class="form-control" id="reg-username" placeholder="請設定您的專屬帳號">
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-password" class="form-label fw-bold">設定密碼</label>
+                                <input type="password" class="form-control" id="reg-password"
+                                    placeholder="請輸入 8 碼以上英數字密碼">
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-retype-password" class="form-label fw-bold">確認密碼</label>
+                                <input type="password" class="form-control" id="reg-retype-password"
+                                    placeholder="請再次輸入密碼">
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-email" class="form-label fw-bold">電子信箱 Email</label>
+                                <input type="email" class="form-control" id="reg-email" placeholder="用於接收極光預測通知與電子行程手冊">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 bg-light p-4 rounded">
+                            <div class="h4 fw-bold text-dark mb-3"><i
+                                    class="fa-solid fa-scroll me-2 text-info"></i>貴賓參團與會員守則</div>
+                            <p class="small text-muted">一、會員註冊與帳號管理：會員應提供正確且完整的個人資料進行註冊，以便後續辦理歐洲申根保險、極地裝備租借及機票預訂作業。</p>
+                            <p class="small text-muted">二、個人資料保護：本旅行社嚴格遵守個人資料保護法，僅於行程安排、簽證代辦、極光快訊推播及保險投保所需範圍內使用您的資料。</p>
+                            <p class="small text-muted">三、極地天候與行程彈性：北歐冰島與挪威極圈氣候多變，如遇暴風雪或極光觀測條件變化，專業領隊得依安全最高原則彈性調整路線順序。
+                            </p>
+                            <p class="small text-muted">四、早鳥優惠與席次保留：完成會員註冊者可優先享有年度極光團早鳥折扣及免費一對一歐洲深度旅遊行前說明會資格。</p>
+                            <div class="form-check form-switch mt-3">
+                                <input type="checkbox" id="agreeSwitch" class="form-check-input">
+                                <label for="agreeSwitch" id="agreeLabel"
+                                    class="form-check-label fw-bold text-danger">不同意（請切換開關以同意條款）</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex">
+                    <a href="#" class="me-auto text-decoration-none fw-bold" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">已有旅人帳號，立即登入</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" id="btnRegisterSubmit" class="btn btn-info fw-bold">確認送出註冊</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- loginModal 會員登入彈窗 -->
+    <div class="modal fade nordic-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel"
+        aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 fw-bold" id="loginModalLabel">
+                        <i class="fa-solid fa-compass me-2"></i>旅人會員登入
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label for="login-username" class="form-label fw-bold">帳號</label>
+                        <input type="text" class="form-control" id="login-username" placeholder="請輸入您的旅人帳號">
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-password" class="form-label fw-bold">密碼</label>
+                        <input type="password" class="form-control" id="login-password" placeholder="請輸入密碼">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="me-auto text-decoration-none fw-bold" data-bs-toggle="modal"
+                        data-bs-target="#registerModal">尚未註冊，點此加入</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" id="btnLoginSubmit" class="btn btn-info fw-bold">確認登入</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- s03 北歐極光・歐洲大輪播 -->
+    <section id="s03">
+        <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel"
+            data-bs-interval="6000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <!-- 第一張輪播：冰島極光全覽 -->
+                <div class="carousel-item active">
+                    <div class="hero-bg-layer" style="background-image: url('img/travel-slide01.jpg');"></div>
+                    <div class="hero-overlay-mask"></div>
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="hero-tag wow animate__fadeInDown">
+                            <i class="fa-solid fa-sparkles me-2"></i>2026-2027 冬季限定 ｜ 冰島極光環島 12 日
+                        </div>
+                        <h1 class="hero-title wow animate__fadeInLeft" data-wow-delay="0.2s">
+                            追尋歐若拉女神的舞動<br><span>漫步冰與火的極境奇蹟</span>
+                        </h1>
+                        <p class="hero-desc wow animate__fadeInUp" data-wow-delay="0.4s">
+                            入住冰島極光玻璃屋與高地秘境精品酒店，專業極光攝影領隊全程帶路。從傑古沙龍冰河湖藍冰洞探險、黑沙灘玄武岩到藍湖溫泉私密時光，為您締造一生必去的北歐夢幻記憶。
+                        </p>
+                        <div class="wow animate__fadeInUp" data-wow-delay="0.6s">
+                            <a href="#s09" class="btn-hero-primary me-3">立即預約極光席次 <i
+                                    class="fa-solid fa-arrow-right ms-2"></i></a>
+                            <a href="#s08" class="btn-hero-outline">探索完整行程表</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二張輪播：挪威峽灣與羅浮敦群島 -->
+                <div class="carousel-item">
+                    <div class="hero-bg-layer" style="background-image: url('img/travel-slide02.jpg');"></div>
+                    <div class="hero-overlay-mask"></div>
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="hero-tag">
+                            <i class="fa-solid fa-ship me-2"></i>世界遺產巡禮 ｜ 挪威縮影與羅浮敦群島 13 日
+                        </div>
+                        <h1 class="hero-title">
+                            航行世界最深邃峽灣<br><span>入住極圈海上紅色漁屋</span>
+                        </h1>
+                        <p class="hero-desc">
+                            搭乘景觀高山火車穿越飛瀑深谷，乘遊輪巡航蓋朗厄爾峽灣。深入北極圈內的羅浮敦群島，下榻百年歷史改建的臨海漁屋（Rorbuer），在絕美雪峰與碧海之間享受慢活北歐。
+                        </p>
+                        <div>
+                            <a href="#s09" class="btn-hero-primary me-3">索取挪威團簡章 <i
+                                    class="fa-solid fa-arrow-right ms-2"></i></a>
+                            <a href="#s07" class="btn-hero-outline">認識資深極地領隊</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第三張輪播：瑞士阿爾卑斯冰河列車 -->
+                <div class="carousel-item">
+                    <div class="hero-bg-layer" style="background-image: url('img/travel-slide03.jpg');"></div>
+                    <div class="hero-overlay-mask"></div>
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="hero-tag">
+                            <i class="fa-solid fa-train-subway me-2"></i>頂級景觀鐵道 ｜ 瑞士三大名峰冰河列車 11 日
+                        </div>
+                        <h1 class="hero-title">
+                            坐擁少女峰與馬特洪峰<br><span>全景頭等艙穿越阿爾卑斯</span>
+                        </h1>
+                        <p class="hero-desc">
+                            全程安排瑞士冰河列車與伯連納景觀列車頭等艙座席，連泊策馬特無車山城景觀飯店，推開窗即是金色日照馬特洪峰的震撼美景，體驗歐洲最純粹的奢華鐵道美學。
+                        </p>
+                        <div>
+                            <a href="#s09" class="btn-hero-primary me-3">預約瑞士名峰之旅 <i
+                                    class="fa-solid fa-arrow-right ms-2"></i></a>
+                            <a href="#s08" class="btn-hero-outline">查看團費與早鳥優惠</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- s04 counterup 品牌歷程與遠征實績（左圖右文 ＋ WOW.js 動畫） -->
+    <section id="s04">
+        <div class="row g-0">
+            <!-- 左側冰島黑沙灘形象圖（WOW 向右滑入動畫） -->
+            <div class="col-lg-4 col-md-5 bg-img about-image wow animate__fadeInLeft" data-wow-duration="1.1s"
+                style="background-image: url('img/travel-about.jpg');">
+                <div class="about-image-mask"></div>
+                <div class="nordic-frame"></div>
+
+                <div class="about-image-content">
+                    <div class="compass-crest">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div class="small text-uppercase" style="letter-spacing: 4px; opacity: 0.8;">ESTABLISHED</div>
+                    <div class="brand-year">2020</div>
+                    <div class="brand-slogan">探索極境・定義奢華旅行</div>
+                    <p class="brand-subtext">ICELAND・NORWAY・SWITZERLAND</p>
+                </div>
+            </div>
+
+            <!-- 右側品牌介紹（WOW 向左滑入動畫） -->
+            <div class="col-lg-8 col-md-7 about-content">
+                <div class="w-100 wow animate__fadeInRight" data-wow-duration="1.1s">
+                    <div class="about-subtitle mb-3">
+                        <i class="fa-solid fa-earth-europe me-2"></i>
+                        OUR STORY — 品牌故事
+                    </div>
+
+                    <h2 class="about-title">
+                        自西元 2020 年起
+                    </h2>
+                    <h2 class="about-title mb-4">
+                        專注歐洲深度・<span>帶您看見世界最純粹的風景</span>
+                    </h2>
+
+                    <div class="about-description">
+                        <p>
+                            <strong>【為深度旅人而生的初心】</strong>西元 2020
+                            年創立以來，我們堅持「不趕路、只走進風景裡」的旅行哲學。捨棄傳統大巴士走馬看花的趕行程模式，專注於北歐冰島、挪威峽灣與瑞士阿爾卑斯山的精緻小團深度遠征。
+                        </p>
+                        <p>
+                            <strong>【旅居歐洲的資深領隊群】</strong>我們的領隊團隊皆擁有多年北歐與阿爾卑斯山區帶團資歷，不僅熟稔極地雪地駕駛、極光指數觀測與秘境路線，更兼具單眼攝影指導與歐洲人文歷史底蘊。
+                        </p>
+                        <p>
+                            <strong>【嚴選景觀秘境與米其林美饌】</strong>從冰島極光玻璃屋、挪威羅浮敦臨海漁屋到瑞士策馬特山景套房，我們親自踩線嚴選每一晚下榻之處，讓住宿本身就成為整趟旅程最難忘的風景。
+                        </p>
+                        <p>
+                            <strong>【全方位無憂的極地守護】</strong>從行前極地保暖裝備顧問、申根高額醫療險規劃到當地 24 小時緊急支援團隊，我們用最嚴謹的安全標準，守護每一位旅人放心追夢。
+                        </p>
+                    </div>
+
+                    <!-- 遠征實績數據（WOW 階梯放大動畫 ＋ CounterUp2 滾動計數器） -->
+                    <div class="row g-3 g-xl-4 mt-4 pt-2">
+                        <div class="col-6 col-xl-3 wow animate__zoomIn" data-wow-delay="0.1s">
+                            <div class="achievement-item">
+                                <div class="achievement-icon-box">
+                                    <i class="fa-solid fa-passport achievement-icon"></i>
+                                </div>
+                                <div class="achievement-title">累計圓夢出團旅人</div>
+                                <div class="achievement-number">
+                                    <span class="counter-num counter01">4280</span>
+                                    <span class="achievement-unit">位</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3 wow animate__zoomIn" data-wow-delay="0.25s">
+                            <div class="achievement-item">
+                                <div class="achievement-icon-box">
+                                    <i class="fa-solid fa-star achievement-icon"></i>
+                                </div>
+                                <div class="achievement-title">極光團成功追光率</div>
+                                <div class="achievement-number">
+                                    <span class="counter-num counter02">96</span>
+                                    <span class="achievement-unit">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3 wow animate__zoomIn" data-wow-delay="0.4s">
+                            <div class="achievement-item">
+                                <div class="achievement-icon-box">
+                                    <i class="fa-solid fa-route achievement-icon"></i>
+                                </div>
+                                <div class="achievement-title">歐洲深度獨家路線</div>
+                                <div class="achievement-number">
+                                    <span class="counter-num counter03">45</span>
+                                    <span class="achievement-unit">條</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-xl-3 wow animate__zoomIn" data-wow-delay="0.55s">
+                            <div class="achievement-item">
+                                <div class="achievement-icon-box">
+                                    <i class="fa-solid fa-heart achievement-icon"></i>
+                                </div>
+                                <div class="achievement-title">旅人回流推薦滿意度</div>
+                                <div class="achievement-number">
+                                    <span class="counter-num counter04">99</span>
+                                    <span class="achievement-unit">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s05 三大旅行哲學（極光流動背景 ＋ 3D 翻轉進場動畫） -->
+    <section id="s05">
+        <div class="container">
+            <div class="text-center spirit-header wow animate__fadeInDown">
+                <div class="spirit-subtitle">
+                    <i class="fa-solid fa-snowflake me-2"></i>
+                    TRAVEL PHILOSOPHY — 三大旅行哲學
+                </div>
+                <h2 class="spirit-main-title">
+                    深度慢旅・<span>重塑您對歐洲的想像</span>
+                </h2>
+                <div class="spirit-title-divider"></div>
+            </div>
+
+            <div class="row g-4 g-lg-5">
+                <!-- 哲學 01 -->
+                <div class="col-md-4 wow animate__flipInY" data-wow-delay="0.1s">
+                    <div class="spirit-card text-center">
+                        <div class="spirit-icon-wrapper">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <div class="spirit-en-label">AURORA &amp; SCENERY</div>
+                        <h3 class="spirit-title">極光攝影・秘境追光</h3>
+                        <div class="spirit-card-divider"></div>
+                        <p class="spirit-desc">
+                            拒絕只在飯店停車場仰望星空，我們的極光獵人領隊每晚即時監測太陽風暴 KP 值與雲層動向，駕駛四輪驅動專車深入無光害冰原秘境，並親自指導單眼參數，為您定格極光爆發的震撼瞬間。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 哲學 02 -->
+                <div class="col-md-4 wow animate__flipInY" data-wow-delay="0.3s">
+                    <div class="spirit-card text-center">
+                        <div class="spirit-icon-wrapper">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <div class="spirit-en-label">BOUTIQUE STAYS</div>
+                        <h3 class="spirit-title">景觀美宿・住進風景裡</h3>
+                        <div class="spirit-card-divider"></div>
+                        <p class="spirit-desc">
+                            我們深信住宿不該只是過夜的場所，而是旅程靈魂的延伸。嚴選冰島極光玻璃屋、挪威羅浮敦臨海百年漁屋與瑞士馬特洪峰景觀套房，讓您早晨睜開眼便坐擁世界級明信片絕景。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 哲學 03 -->
+                <div class="col-md-4 wow animate__flipInY" data-wow-delay="0.5s">
+                    <div class="spirit-card text-center">
+                        <div class="spirit-icon-wrapper">
+                            <i class="fa-solid fa-van-shuttle"></i>
+                        </div>
+                        <div class="spirit-en-label">SMALL GROUP LUXURY</div>
+                        <h3 class="spirit-title">精品小團・從容慢活</h3>
+                        <div class="spirit-card-divider"></div>
+                        <p class="spirit-desc">
+                            堅持每團上限 14 人的精緻小團規模，搭乘歐洲頂級賓士長軸商務座駕，靈活穿梭於大巴士無法抵達的峽灣小徑與冰川觀景台，保留充足自由探索時間，享受真正無壓力的貴賓級假期。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s06 經營理念（與 s04 形成「左文右圖」對角線交錯設計） -->
+    <section id="s06">
+        <div class="row g-0">
+            <!-- 左側經營理念內容（與 s04 右文形成對角呼應） -->
+            <div class="col-lg-7 col-md-7 philosophy-content order-2 order-md-1">
+                <div class="w-100 wow animate__fadeInUp">
+                    <div class="philosophy-subtitle mb-3">
+                        <i class="fa-solid fa-compass-drafting me-2"></i>
+                        EXPEDITION CRAFT — 行程美學與理念
+                    </div>
+
+                    <h2 class="philosophy-title">
+                        匠心雕琢路線
+                    </h2>
+                    <h2 class="philosophy-title mb-4">
+                        結合野性探險・<span>與北歐極致生活美學</span>
+                    </h2>
+
+                    <div class="philosophy-description">
+                        <p>
+                            歐洲最迷人的風景，往往藏在主流觀光路線之外的寂靜冰原與深邃峽灣。我們團隊每年親赴冰島、挪威與瑞士實地踩線，反覆測試車程節奏、日照角度與餐廳口碑，只為將最流暢、最不勞頓的黃金路線呈現在您眼前。
+                        </p>
+                        <p>
+                            從踏上藍冰洞冰爪徒步的腎上腺素飆升，到夜晚在極光玻璃屋享用北歐主廚現烹的冰島小龍蝦與挪威帝王蟹饗宴，我們在「野性自然探險」與「五星奢華款待」之間取得完美平衡，讓每一天都成為值得珍藏一生的故事。
+                        </p>
+                    </div>
+
+                    <div class="mt-4 mb-5">
+                        <a href="#s08" class="btn-nordic-more">
+                            探索年度旗艦行程 <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
+                    <!-- 下方兩張理念卡片 -->
+                    <div class="row g-4">
+                        <div class="col-sm-6 wow animate__fadeInUp" data-wow-delay="0.2s">
+                            <div class="philosophy-card">
+                                <div class="card-num">01</div>
+                                <h3 class="card-title">在地秘境深度體驗</h3>
+                                <p class="card-desc">
+                                    安排專業冰川嚮導帶領藍冰洞探險、挪威峽灣私人包船巡航與瑞士冰河列車頭等艙，深入體驗最純粹的歐洲自然奇觀。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 wow animate__fadeInUp" data-wow-delay="0.4s">
+                            <div class="philosophy-card">
+                                <div class="card-num">02</div>
+                                <h3 class="card-title">透明無購物純玩承諾</h3>
+                                <p class="card-desc">
+                                    全程零購物站、無隱藏自費項目，團費已涵蓋極地防寒冰爪租借、景觀餐廳饗宴與高額旅遊平安險，讓您純粹享受假期。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側冰島瀑布秘境圖片（與 s04 左圖形成對角線交錯） -->
+            <div class="col-lg-5 col-md-5 philosophy-image order-1 order-md-2 wow animate__zoomIn">
+                <div class="philosophy-bg-zoom" style="background-image: url('img/travel-philosophy.jpg');"></div>
+                <div class="philosophy-image-mask"></div>
+                <div class="nordic-frame"></div>
+
+                <div class="philosophy-image-badge">
+                    <div class="badge-en">INTO THE WILD NORDICS</div>
+                    <div class="badge-zh">走進冰與火的純淨秘境</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="s07">
+        <div class="container">
+            <div class="text-center faculty-header wow animate__fadeInDown">
+                <div class="faculty-subtitle">
+                    <i class="fa-solid fa-compass me-2"></i>
+                    EXPEDITION LEADERS — 歐洲資深領隊陣容
+                </div>
+                <h2 class="faculty-main-title">
+                    極地攝影與人文專家・<span>全程守護您的歐陸遠征</span>
+                </h2>
+                <p class="faculty-lead-desc">
+                    匯聚擁有逾十年北歐極圈與阿爾卑斯山帶團資歷的專業領隊與攝影導師，<br class="d-none d-md-inline">
+                    帶您深入只有在地專家才知道的絕美秘境，留下震撼一生的旅遊記憶。
+                </p>
+                <div class="faculty-title-divider"></div>
+            </div>
+
+            <!-- 2x2 專業導遊名片網格 -->
+            <div class="row g-4 g-xl-5">
+                <!-- 導遊 01 -->
+                <div class="col-lg-6 wow animate__bounceInUp" data-wow-delay="0.1s">
+                    <div class="faculty-card">
+                        <div class="faculty-photo-box" style="background-image: url('img/guide01.jpg');">
+                            <div class="faculty-role-badge">AURORA PHOTOGRAPHER</div>
+                        </div>
+                        <div class="faculty-info">
+                            <div class="faculty-degree">
+                                <i class="fa-solid fa-award me-1"></i> 冰島極地認證嚮導・國家地理特約攝影師
+                            </div>
+                            <h3 class="faculty-name">陳宇軒 Eric Chen</h3>
+                            <p class="faculty-bio">
+                                累計帶隊前往冰島追光超過 65 趟，擅長判讀極光 KP 指數與雲圖，創下連續 18 團成功拍攝大爆發紀錄。
+                            </p>
+                            <ul class="faculty-skills">
+                                <li><i class="fa-solid fa-check"></i> 冰島高地雪地四輪驅動車安全駕駛認證</li>
+                                <li><i class="fa-solid fa-check"></i> 夜間極光與星空銀河單眼參數手把手教學</li>
+                                <li><i class="fa-solid fa-check"></i> 瓦特納冰川藍冰洞探險與地質生態導覽</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 導遊 02 -->
+                <div class="col-lg-6 wow animate__bounceInUp" data-wow-delay="0.25s">
+                    <div class="faculty-card">
+                        <div class="faculty-photo-box" style="background-image: url('img/guide02.jpg');">
+                            <div class="faculty-role-badge">NORDIC CULTURE GUIDE</div>
+                        </div>
+                        <div class="faculty-info">
+                            <div class="faculty-degree">
+                                <i class="fa-solid fa-award me-1"></i> 挪威奧斯陸大學 維京歷史與北歐文化碩士
+                            </div>
+                            <h3 class="faculty-name">林思妤 Sophie Lin</h3>
+                            <p class="faculty-bio">
+                                旅居挪威八年，精通流利挪威語與英語，帶領旅人深入羅浮敦群島與峽灣秘境，體驗最道地的北歐生活美學。
+                            </p>
+                            <ul class="faculty-skills">
+                                <li><i class="fa-solid fa-check"></i> 挪威四大峽灣歷史與維京航海文化深度解說</li>
+                                <li><i class="fa-solid fa-check"></i> 羅浮敦群島百年漁屋秘境健行與私房攝影點</li>
+                                <li><i class="fa-solid fa-check"></i> 北歐極簡設計美學與在地海鮮市集美食推薦</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 導遊 03 -->
+                <div class="col-lg-6 wow animate__bounceInUp" data-wow-delay="0.4s">
+                    <div class="faculty-card">
+                        <div class="faculty-photo-box" style="background-image: url('img/guide03.jpg');">
+                            <div class="faculty-role-badge">ALPINE EXPEDITION LEAD</div>
+                        </div>
+                        <div class="faculty-info">
+                            <div class="faculty-degree">
+                                <i class="fa-solid fa-award me-1"></i> 瑞士國際山岳聯盟（UIAA）認證高山領隊
+                            </div>
+                            <h3 class="faculty-name">張凱文 Kevin Chang</h3>
+                            <p class="faculty-bio">
+                                專精瑞士三大名峰冰河列車與阿爾卑斯山全景健行路線，熟悉高海拔氣候應變與歐洲精緻鐵道文化。
+                            </p>
+                            <ul class="faculty-skills">
+                                <li><i class="fa-solid fa-check"></i> 少女峰、馬特洪峰與白朗峰經典全景路線規劃</li>
+                                <li><i class="fa-solid fa-check"></i> 瑞士冰河列車與伯連納景觀列車沿途人文導覽</li>
+                                <li><i class="fa-solid fa-check"></i> 歐洲高山緊急救護認證與團員高海拔健康守護</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 導遊 04 -->
+                <div class="col-lg-6 wow animate__bounceInUp" data-wow-delay="0.55s">
+                    <div class="faculty-card">
+                        <div class="faculty-photo-box" style="background-image: url('img/guide04.jpg');">
+                            <div class="faculty-role-badge">LUXURY TRAVEL CURATOR</div>
+                        </div>
+                        <div class="faculty-info">
+                            <div class="faculty-degree">
+                                <i class="fa-solid fa-award me-1"></i> 瑞士洛桑酒店管理學院 奢華旅遊管理碩士
+                            </div>
+                            <h3 class="faculty-name">周品妍 Claire Chou</h3>
+                            <p class="faculty-bio">
+                                專責歐洲頂級景觀飯店與米其林星級饗宴安排，以極致細膩的款待服務，為貴賓打造無可挑剔的夢幻旅程。
+                            </p>
+                            <ul class="faculty-skills">
+                                <li><i class="fa-solid fa-check"></i> 冰島極光玻璃屋與瑞士山景套房優先保留席次</li>
+                                <li><i class="fa-solid fa-check"></i> 歐洲米其林星級餐廳與北歐創意料理餐酒搭配</li>
+                                <li><i class="fa-solid fa-check"></i> 蜜月紀念日與家庭包團客製化驚喜禮遇策劃</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s08 冰島極光 12 日旗艦行程方案（保留 dl / dt / dd 結構 ＋ 右側滿版冰川美圖） -->
+    <section id="s08">
+        <div class="row g-0">
+            <!-- 左側行程規格與團費方案 -->
+            <div class="col-lg-7 col-md-7 course-content order-2 order-md-1 wow animate__fadeInLeft">
+                <div class="w-100">
+                    <div class="course-subtitle mb-2">
+                        <i class="fa-solid fa-route me-2"></i>
+                        SIGNATURE EXPEDITION — 年度旗艦遠征路線
+                    </div>
+
+                    <h2 class="course-main-title">
+                        冰島極光環島・<span>冰川藍洞奢華 12 日</span>
+                    </h2>
+                    <p class="course-lead-desc">
+                        精選每年極光活躍巔峰季節出發，全程採用賓士 16 人座商務極地專車（限收 12 位貴賓），完整環繞冰島一號公路，深入瓦特納冰川藍冰洞與史奈山半島，享受最純粹的北歐奇幻之旅。
+                    </p>
+
+                    <div class="course-tags mb-4">
+                        <span class="course-tag"><i class="fa-solid fa-fire me-1"></i> 年度熱銷冠軍</span>
+                        <span class="course-tag"><i class="fa-solid fa-user-group me-1"></i> 12人尊榮精品小團</span>
+                        <span class="course-tag"><i class="fa-solid fa-shield-halved me-1"></i> 全程無購物純玩</span>
+                    </div>
+
+                    <div class="course-banner mb-4">
+                        <i class="fa-solid fa-snowflake me-2"></i>
+                        2026-2027 冬季限定 ｜ 連泊兩晚極光玻璃屋・保證入住藍湖溫泉酒店
+                    </div>
+
+                    <!-- 保留並美化的 dl / dt / dd 行程規格清單 -->
+                    <dl class="row course-dl">
+                        <dt class="col-sm-3"><i class="fa-solid fa-star me-2"></i>行程亮點</dt>
+                        <dd class="col-sm-9">
+                            瓦特納冰川天然藍冰洞探險、傑古沙龍冰河湖遊船、雷克雅維克極光追尋專車、藍湖地熱溫泉 VIP 禮遇。
+                        </dd>
+
+                        <dt class="col-sm-3"><i class="fa-solid fa-users-viewfinder me-2"></i>適合旅人</dt>
+                        <dd class="col-sm-9">
+                            嚮往親眼見證歐若拉極光爆發、喜愛自然奇觀攝影、追求高品質住宿與悠閒步調的深度旅遊愛好者。
+                        </dd>
+
+                        <dt class="col-sm-3"><i class="fa-solid fa-list-check me-2"></i>精選內容</dt>
+                        <dd class="col-sm-9">
+                            <ul class="course-checklist">
+                                <li><i class="fa-solid fa-circle-check"></i> 黃金圈三大奇景：辛格韋德利國家公園、間歇泉、黃金瀑布</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 南岸秘境巡禮：塞里雅蘭水簾洞瀑布、維克黑沙灘玄武岩</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 專業冰川嚮導帶領：配備完整冰爪與安全頭盔深入藍冰洞</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 史奈山半島白日夢冒險王取景地：草帽山與極光倒影拍攝</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 北歐美饌饗宴：冰島特色小龍蝦料理、米其林推薦北歐創意餐</li>
+                            </ul>
+                        </dd>
+
+                        <dt class="col-sm-3"><i class="fa-regular fa-clock me-2"></i>天數航班</dt>
+                        <dd class="col-sm-9">
+                            <span class="highlight-hours">12 天 9 夜</span>（搭乘阿聯酋航空或長榮航空直飛歐洲轉機，雙點進出不走回頭路）
+                        </dd>
+
+                        <dt class="col-sm-3"><i class="fa-solid fa-hotel me-2"></i>嚴選美宿</dt>
+                        <dd class="col-sm-9">
+                            連泊 2 晚冰島南部全景極光玻璃屋、藍湖溫泉景觀酒店、雷克雅維克市中心五星精品飯店。
+                        </dd>
+
+                        <!-- 巢狀定義清單（尊榮包含項目） -->
+                        <dt class="col-sm-3"><i class="fa-solid fa-suitcase-rolling me-2"></i>尊榮包含</dt>
+                        <dd class="col-sm-9">
+                            <div class="nested-resource-box">
+                                <dl class="row mb-0">
+                                    <dt class="col-sm-4">極地裝備支援</dt>
+                                    <dd class="col-sm-8">免費提供專業冰川健行冰爪、安全頭盔及極光夜拍腳架借用</dd>
+
+                                    <dt class="col-sm-4">領隊與司機小費</dt>
+                                    <dd class="col-sm-8">團費已全額包含領隊、當地嚮導及專屬司機服務小費</dd>
+
+                                    <dt class="col-sm-4 mb-0">高額旅遊保障</dt>
+                                    <dd class="col-sm-8 mb-0">投保 500 萬旅遊責任險暨申根地區 200 萬海外突發疾病醫療險</dd>
+                                </dl>
+                            </div>
+                        </dd>
+                    </dl>
+
+                    <!-- 底部團費與早鳥預約卡片 -->
+                    <div class="course-price-box mt-4">
+                        <div class="price-info">
+                            <div class="price-label">2026 早鳥前 6 名報名優惠 <span class="price-original">原價 NT$ 198,000</span>
+                            </div>
+                            <div class="price-amount">
+                                <span class="currency">NT$</span>
+                                <span class="number">179,800</span>
+                                <span class="unit">元起 / 人</span>
+                            </div>
+                            <div class="price-note">
+                                <i class="fa-solid fa-shield-halved me-1"></i> 兩人同行再折 NT$ 6,000・可享 12 期銀行零利率分期
+                            </div>
+                        </div>
+                        <div class="price-action">
+                            <a href="#s09" class="btn-enroll">
+                                立即預約極光席次 <i class="fa-solid fa-arrow-right ms-2"></i>
+                            </a>
+                            <div class="action-subtext">專人為您寄送詳細每日行程手冊</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側冰川秘境形象圖片 -->
+            <div class="col-lg-5 col-md-5 course-image order-1 order-md-2 wow animate__fadeInRight"
+                style="background-image: url('img/travel-course.jpg');">
+                <div class="course-image-mask"></div>
+                <div class="nordic-frame"></div>
+
+                <div class="course-image-caption text-end">
+                    <div class="caption-en">LAND OF FIRE AND ICE</div>
+                    <h3 class="caption-title">漫步千年藍冰洞<br>仰望舞動綠極光</h3>
+                    <div class="caption-divider ms-auto"></div>
+                    <p class="caption-desc mb-0">
+                        在世界盡頭的純淨冰原上，<br>與摯愛共同見證大自然最壯麗的奇蹟。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s09 地圖與線上參團報名表單 -->
+    <section id="s09">
+        <div class="container">
+            <div class="text-center contact-header wow animate__fadeInDown">
+                <div class="contact-subtitle">
+                    <i class="fa-solid fa-paper-plane me-2"></i>
+                    RESERVATION &amp; OFFICE — 旅遊顧問中心與線上報名
+                </div>
+                <h2 class="contact-main-title">
+                    預約專屬極光席次・<span>開啟您的歐洲夢幻遠征</span>
+                </h2>
+                <p class="contact-lead-desc">
+                    歡迎親臨台中旅遊沙龍享用北歐手沖咖啡與行前諮詢，或填寫線上報名表單，<br class="d-none d-md-inline">
+                    專屬領隊顧問將於 24 小時內為您寄送詳細每日行程手冊與早鳥保留席次。
+                </p>
+                <div class="contact-title-divider"></div>
+            </div>
+
+            <div class="row g-4 g-xl-5 align-items-stretch">
+                <!-- 左側：Google 地圖與旅遊沙龍資訊 -->
+                <div class="col-lg-6 d-flex flex-column wow animate__fadeInLeft">
+                    <div class="campus-map-wrapper flex-grow-1">
+                        <div class="map-frame">
+                            <iframe src="https://google.com" width="100%" height="100%"
+                                style="border:0; min-height: 340px;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        </div>
+                        <div class="campus-info-box">
+                            <div class="campus-badge">TAICHUNG TRAVEL LOUNGE</div>
+                            <h4 class="campus-name">極境漫遊・台中北歐旅遊沙龍</h4>
+                            <ul class="campus-details">
+                                <li><i class="fa-solid fa-location-dot"></i><span>台中市工業區一路 100 號（敬請提前預約一對一行程說明）</span>
+                                </li>
+                                <li><i class="fa-solid fa-phone"></i><span>(04) 2359-2181 轉 歐洲深度旅遊部</span></li>
+                                <li><i class="fa-regular fa-clock"></i><span>週一至週日 10:00 – 21:00（提供免費行前說明會）</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：線上參團預約表單 -->
+                <div class="col-lg-6 wow animate__fadeInRight">
+                    <div class="consult-card">
+                        <div class="text-center">
+                            <div class="consult-en">EXPEDITION BOOKING</div>
+                            <h3 class="consult-title">歐洲深度旅遊・線上預約報名</h3>
+                            <div class="consult-divider"></div>
+                        </div>
+
+                        <form id="s09-consult-form">
+                            <div class="mb-3">
+                                <label for="s09-username" class="form-label">
+                                    <i class="fa-solid fa-passport me-2"></i>代表人姓名
+                                </label>
+                                <input type="text" id="s09-username" class="form-control academy-input"
+                                    placeholder="請輸入您的真實姓名（例：王大明）" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="s09-num" class="form-label">
+                                    <i class="fa-solid fa-user-group me-2"></i>預計參團人數
+                                </label>
+                                <input type="number" min="1" max="20" id="s09-num" class="form-control academy-input"
+                                    placeholder="請輸入預計出發人數（1～20 人）" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="s09-select-course" class="form-label">
+                                    <i class="fa-solid fa-route me-2"></i>欲報名之歐洲旅遊團
+                                </label>
+                                <select name="tour" id="s09-select-course" class="form-select academy-select" required>
+                                    <option value="" selected disabled>--- 請選擇歐洲深度行程 ---</option>
+                                    <option value="冰島極光環島・冰川藍洞奢華 12 日">冰島極光環島・冰川藍洞奢華 12 日</option>
+                                    <option value="挪威縮影與羅浮敦群島極圈漁屋 13 日">挪威縮影與羅浮敦群島極圈漁屋 13 日</option>
+                                    <option value="瑞士三大名峰冰河列車頭等艙 11 日">瑞士三大名峰冰河列車頭等艙 11 日</option>
+                                    <option value="北歐三國極光破冰船全覽 15 日">北歐三國極光破冰船全覽 15 日</option>
+                                </select>
+                            </div>
+
+                            <!-- 保留 id="s09-select-city" 以對接你的 AJAX 全台縣市選單 -->
+                            <div class="mb-4">
+                                <label for="s09-select-city" class="form-label">
+                                    <i class="fa-solid fa-map-location-dot me-2"></i>出發 / 居住縣市（安排就近說明會）
+                                </label>
+                                <select name="city" id="s09-select-city" class="form-select academy-select" required>
+                                    <option value="" selected disabled>--- 請選擇居住縣市 ---</option>
+                                    <option value="台中市">台中市</option>
+                                    <option value="台北市">台北市</option>
+                                    <option value="高雄市">高雄市</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" id="s09-submit-btn" class="btn-consult-submit w-100">
+                                送出預約並索取詳細行程表 <i class="fa-solid fa-paper-plane ms-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s10 徵才區塊（WOW.js 縮放進場 ＋ 雙欄對稱招募視窗） -->
+    <section id="s10">
+        <div class="container text-center career-header wow animate__fadeInDown">
+            <div class="career-subtitle">
+                <i class="fa-solid fa-compass me-2"></i>
+                JOIN OUR EXPEDITION TEAM — 菁英招募
+            </div>
+            <h2 class="career-main-title">
+                尋找熱愛歐洲的靈魂・<span>與我們一起帶旅人看世界</span>
+            </h2>
+            <p class="career-lead-desc">
+                如果你對北歐極光、阿爾卑斯山脈與深度人文旅遊充滿熱情，<br class="d-none d-md-inline">
+                歡迎加入我們的專業領隊與行程策展團隊，把熱愛變成最驕傲的事業。
+            </p>
+            <div class="career-title-divider"></div>
+        </div>
+
+        <div class="row g-0">
+            <!-- 左側職缺 -->
+            <div class="col-lg-6 career-panel career-panel-left wow animate__zoomIn"
+                style="background-image: url('img/career-tour01.jpg');">
+                <div class="career-panel-mask"></div>
+                <div class="career-info-card">
+                    <div class="career-badge"><i class="fa-solid fa-briefcase me-1"></i> 菁英招募中 ｜ RECRUITING</div>
+                    <h3 class="career-job-title">歐洲深度行程規劃師數名</h3>
+                    <div class="career-job-en">SENIOR EUROPEAN TOUR PLANNER</div>
+                    <ul class="career-job-list">
+                        <li><i
+                                class="fa-solid fa-circle-check"></i><span><strong>工作內容：</strong>負責冰島、挪威與瑞士深度路線研發、特色極光飯店接洽與客製化包團規劃。</span>
+                        </li>
+                        <li><i class="fa-solid fa-circle-check"></i><span><strong>薪資待遇：</strong>底薪 NT$ 42,000 起 ＋
+                                專案績效獎金（年薪上看 85～120 萬，享每年免費歐洲踩線）。</span></li>
+                        <li><i
+                                class="fa-solid fa-circle-check"></i><span><strong>學經歷要求：</strong>大學以上學歷，具歐洲自助或旅行社經驗，英文溝通流利者優先錄取。</span>
+                        </li>
+                    </ul>
+                    <a href="#s09" class="btn-career-apply">立即應徵此職缺 <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+
+            <!-- 右側職缺 -->
+            <div class="col-lg-6 career-panel career-panel-right wow animate__zoomIn" data-wow-delay="0.2s"
+                style="background-image: url('img/career-tour02.jpg');">
+                <div class="career-panel-mask"></div>
+                <div class="career-info-card">
+                    <div class="career-badge"><i class="fa-solid fa-earth-europe me-1"></i> 菁英招募中 ｜ RECRUITING</div>
+                    <h3 class="career-job-title">歐洲線資深外語領隊數名</h3>
+                    <div class="career-job-en">INTERNATIONAL EXPEDITION LEADER</div>
+                    <ul class="career-job-list">
+                        <li><i
+                                class="fa-solid fa-circle-check"></i><span><strong>工作內容：</strong>帶領精緻小團前往北歐冰島與瑞士深度旅遊，提供專業人文導覽與極光攝影協助。</span>
+                        </li>
+                        <li><i class="fa-solid fa-circle-check"></i><span><strong>薪資待遇：</strong>日薪與出團津貼合計每日 NT$
+                                5,500～8,500 元起（不含貴賓小費與攝影獎勵）。</span></li>
+                        <li><i
+                                class="fa-solid fa-circle-check"></i><span><strong>學經歷要求：</strong>具備國家考試外語領隊執照，具歐洲帶團資歷或雪地駕駛經驗者佳。</span>
+                        </li>
+                    </ul>
+                    <a href="#s09" class="btn-career-apply">立即應徵此職缺 <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- s11 官網頁尾 Footer（保留原本版權與系統連結結構） -->
+    <footer id="s11">
+        <div class="container">
+            <div class="row g-4 pb-4">
+                <div class="col-lg-5 col-md-12">
+                    <h4 class="text-white fw-bold mb-2">
+                        <i class="fa-solid fa-earth-europe text-info me-2"></i>極境漫遊・歐洲深度旅研所
+                    </h4>
+                    <p class="small text-white-50" style="line-height: 1.8;">
+                        專注於冰島極光、挪威峽灣與瑞士阿爾卑斯山精緻小團遠征，堅持零購物純玩承諾與景觀美宿嚴選，帶您看見世界最純粹的風景。
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-sm-6">
+                    <h5 class="footer-heading">QUICK LINKS</h5>
+                    <ul class="footer-links">
+                        <li><a href="#s04"><i class="fa-solid fa-angle-right me-2"></i>品牌故事與實績</a></li>
+                        <li><a href="#s05"><i class="fa-solid fa-angle-right me-2"></i>三大旅行哲學</a></li>
+                        <li><a href="#s07"><i class="fa-solid fa-angle-right me-2"></i>資深領隊陣容</a></li>
+                        <li><a href="#s08"><i class="fa-solid fa-angle-right me-2"></i>冰島極光 12 日行程</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-sm-6">
+                    <h5 class="footer-heading">INTERNAL SYSTEM &amp; CONTACT</h5>
+                    <ul class="footer-contact mb-3">
+                        <li><i class="fa-solid fa-location-dot"></i><span>台中市工業區一路 100 號</span></li>
+                        <li><i class="fa-solid fa-phone"></i><span>(04) 2359-2181</span></li>
+                    </ul>
+                    <ul class="nav portal-nav">
+                        <li class="nav-item"><a class="nav-link" href="#">差勤系統</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">物料系統</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom pt-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start text-white-50">
+                        &copy; 2026 AURORA &amp; NORDIC EXPEDITIONS. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end text-info fw-bold">
+                        PowerBY 跨平台 2026.12
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/sweetalert2@11.js"></script>
+    <script src="https://unpkg.com"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script>
+        // 1. 初始化 WOW.js（支援新版 animate__ 前綴）
+        new WOW({
+            boxClass: 'wow',
+            animateClass: 'animate__animated',
+            offset: 50,
+            mobile: true,
+            live: true
+        }).init();
+
+        // 2. 初始化 CounterUp2 滾動數字動畫
+        const counterUp = window.counterUp.default;
+        const callback = entries => {
+            entries.forEach(entry => {
+                const el = entry.target;
+                if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+                    counterUp(el, { duration: 2000, delay: 16 });
+                    el.classList.add('is-visible');
+                }
+            });
+        };
+        const IO = new IntersectionObserver(callback, { threshold: 0.5 });
+        document.querySelectorAll('.counter01, .counter02, .counter03, .counter04').forEach(el => {
+            if (el) IO.observe(el);
+        });
+
+        // 3. s09 全台縣市選單 AJAX 載入
+        $.ajax({
+            type: "GET",
+            url: "js/CityCountyData.json",
+            dataType: "json",
+            success: function (data) {
+                $("#s09-select-city").empty();
+                $("#s09-select-city").append(`<option value="" class="text-center" selected disabled>---請選擇居住縣市---</option>`);
+                data.forEach(function (item) {
+                    let strHTML = `<option value="${item.CityName}">${item.CityName}</option>`;
+                    $("#s09-select-city").append(strHTML);
+                });
+            },
+            error: function () {
+                console.warn("請使用 VS Code Live Server 開啟以載入 CityCountyData.json");
+            }
+        });
+
+        // 4. s09 報名表單送出與 SweetAlert2 成功彈窗
+        $("#s09-consult-form").on("submit", function (e) {
+            e.preventDefault();
+            const name = $("#s09-username").val();
+            const num = $("#s09-num").val();
+            const tour = $("#s09-select-course").val();
+            const city = $("#s09-select-city").val();
+
+            Swal.fire({
+                title: "極光遠征預約成功！",
+                html: `感謝 <b>${name}</b>（共 ${num} 位）預約！<br>我們已為您保留「<b>${tour}</b>」席次，將安排 <b>${city}</b> 專屬旅遊顧問與您聯繫。`,
+                icon: "success",
+                confirmButtonText: "太棒了",
+                confirmButtonColor: "#061320"
+            });
+            this.reset();
+        });
+
+        // 5. registerModal 同意會員守則 Switch 互動
+        $("#agreeSwitch").on("change", function () {
+            if ($(this).is(":checked")) {
+                $("#agreeLabel").text("我已詳閱並同意參團與會員守則").removeClass("text-danger").addClass("text-success");
+            } else {
+                $("#agreeLabel").text("不同意（請切換開關以同意條款）").removeClass("text-success").addClass("text-danger");
+            }
+        });
+
+        // 6. Modal 註冊與登入送出互動提示
+        $("#btnRegisterSubmit").on("click", function () {
+            if (!$("#agreeSwitch").is(":checked")) {
+                Swal.fire("請先同意守則", "請切換右側開關同意貴賓參團與會員守則", "warning");
+                return;
+            }
+            Swal.fire("註冊成功！", "歡迎加入極境漫遊，已為您保留早鳥極光團優惠資格！", "success");
+            $("#registerModal").modal("hide");
+        });
+
+        $("#btnLoginSubmit").on("click", function () {
+            Swal.fire("登入成功！", "歡迎回來，祝您有趟美好的歐洲旅程！", "success");
+            $("#loginModal").modal("hide");
+        });
+    </script>
+</body>
+
+</html>

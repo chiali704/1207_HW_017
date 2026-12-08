@@ -1,0 +1,1724 @@
+/* ==========================================================================
+   北歐極光・歐洲深度旅遊官網 — 全局色彩變數與炫技動畫引擎
+   ========================================================================== */
+:root {
+    --nordic-dark: #061320;        /* 極夜深海藍 */
+    --nordic-navy: #0D2137;        /* 峽灣深藍 */
+    --aurora-teal: #00E5C3;        /* 北歐極光綠 */
+    --aurora-blue: #38BDF8;        /* 冰川湖泊藍 */
+    --nordic-gold: #F3C669;        /* 奢華香檳金 */
+    --ice-white: #F4F8FB;          /* 冰川雪白底色 */
+    --text-dark: #0F172A;          /* 深邃墨藍字 */
+    --text-muted: #475569;         /* 岩石灰內文 */
+    --serif-font: "Georgia", "Times New Roman", "Noto Serif TC", serif;
+}
+
+html {
+    scroll-behavior: smooth; /* 點擊導覽列平滑滑動 */
+}
+
+body {
+    background-color: var(--ice-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* ---------------- 1. 滾動進場動畫基礎類別 (Scroll Reveal) ---------------- */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.88);
+    transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 當元素進入畫面時加上 .active 觸發動畫 */
+.reveal-up.active,
+.reveal-left.active,
+.reveal-right.active,
+.reveal-zoom.active {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+/* 階梯式延遲動畫 (Stagger Delay) */
+.delay-1 { transition-delay: 0.12s; }
+.delay-2 { transition-delay: 0.24s; }
+.delay-3 { transition-delay: 0.36s; }
+.delay-4 { transition-delay: 0.48s; }
+
+/* ---------------- 2. 極光流動背景動畫 ---------------- */
+@keyframes auroraFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ---------------- 3. 電影感緩慢推鏡動畫 (Ken Burns Effect) ---------------- */
+@keyframes kenBurnsZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.12); }
+}
+
+/* ---------------- 4. 無重力懸浮動畫 ---------------- */
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ==========================================================================
+   s01 社群連結列 & s02 懸浮毛玻璃導覽列 (Glassmorphism Navbar)
+   ========================================================================== */
+#s01 {
+    background-color: var(--nordic-dark);
+    border-bottom: 1px solid rgba(0, 229, 195, 0.2);
+    padding: 0.45rem 0;
+}
+
+#s01 .social-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+#s01 .social-icons a {
+    color: rgba(255, 255, 255, 0.8);
+    margin-left: 1rem;
+    font-size: 1.25rem;
+    display: inline-block;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); /* 彈跳微互動 */
+}
+
+#s01 .social-icons a:hover {
+    color: var(--aurora-teal);
+    transform: translateY(-3px) scale(1.15);
+}
+
+/* s02 毛玻璃黏性導覽列 */
+#s02 {
+    background: rgba(6, 19, 32, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 229, 195, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    transition: all 0.35s ease;
+}
+
+#s02 .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#s02 .brand-logo-icon {
+    color: var(--aurora-teal);
+    font-size: 1.85rem;
+    filter: drop-shadow(0 0 8px rgba(0, 229, 195, 0.5));
+    transition: transform 0.6s ease;
+}
+
+#s02 .navbar-brand:hover .brand-logo-icon {
+    transform: rotate(360deg);
+}
+
+#s02 .brand-text-zh {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+    color: #FFFFFF;
+}
+
+#s02 .brand-text-en {
+    font-family: var(--serif-font);
+    font-size: 0.68rem;
+    letter-spacing: 2.5px;
+    color: var(--aurora-teal);
+    display: block;
+    line-height: 1;
+}
+
+/* 導覽列底線光條展開動畫 */
+#s02 .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem !important;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+#s02 .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--aurora-teal), var(--aurora-blue));
+    transition: all 0.35s ease;
+    transform: translateX(-50%);
+}
+
+#s02 .nav-link:hover,
+#s02 .nav-link.active {
+    color: var(--aurora-teal) !important;
+}
+
+#s02 .nav-link:hover::after,
+#s02 .nav-link.active::after {
+    width: 75%;
+}
+
+/* 導覽列註冊與登入按鈕 */
+#s02 .btn-nordic-register {
+    background: linear-gradient(135deg, var(--aurora-teal) 0%, var(--aurora-blue) 100%);
+    color: var(--nordic-dark);
+    font-weight: 800;
+    border: none;
+    padding: 0.45rem 1.2rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0, 229, 195, 0.35);
+    transition: all 0.3s ease;
+}
+
+#s02 .btn-nordic-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 229, 195, 0.55);
+}
+
+#s02 .btn-nordic-login {
+    background: transparent;
+    color: var(--nordic-gold);
+    border: 1px solid var(--nordic-gold);
+    font-weight: 700;
+    padding: 0.45rem 1.2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+#s02 .btn-nordic-login:hover {
+    background: var(--nordic-gold);
+    color: var(--nordic-dark);
+}
+
+/* Modal 會員彈窗美化 */
+.nordic-modal .modal-content {
+    border: 1px solid rgba(0, 229, 195, 0.4);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.nordic-modal .modal-header {
+    background: linear-gradient(135deg, #061320 0%, #0D2137 100%);
+    color: var(--aurora-teal);
+    border-bottom: 2px solid var(--aurora-teal);
+}
+.nordic-modal .btn-close {
+    filter: invert(1);
+}
+/* ==========================================================================
+   s03 北歐極光・歐洲大輪播 (Ken Burns 電影鏡頭縮放 ＋ 漸層極光遮罩)
+   ========================================================================== */
+#s03 {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--nordic-dark);
+}
+
+#s03 .carousel-item {
+    height: 88vh;
+    min-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 獨立背景圖層，專門用來跑 Ken Burns 電影緩慢推鏡動畫 */
+#s03 .hero-bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    animation: kenBurnsZoom 18s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+/* 左深右透的極夜深海遮罩 */
+#s03 .hero-overlay-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(6, 19, 32, 0.9) 0%,
+        rgba(6, 19, 32, 0.55) 52%,
+        rgba(6, 19, 32, 0.15) 100%
+    );
+    z-index: 2;
+}
+
+/* 輪播文字容器 */
+#s03 .carousel-caption {
+    z-index: 3;
+    left: 10%;
+    right: 28%;
+    bottom: 20%;
+    text-align: left;
+}
+
+#s03 .hero-tag {
+    display: inline-block;
+    background: rgba(0, 229, 195, 0.15);
+    border: 1px solid var(--aurora-teal);
+    color: var(--aurora-teal);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    padding: 0.45rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+    backdrop-filter: blur(4px);
+}
+
+#s03 .hero-title {
+    font-size: 3.6rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    margin-bottom: 1.3rem;
+}
+
+#s03 .hero-title span {
+    background: linear-gradient(90deg, var(--aurora-teal), var(--aurora-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#s03 .hero-desc {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2.2rem;
+    max-width: 680px;
+}
+
+#s03 .btn-hero-primary {
+    background: linear-gradient(135deg, var(--aurora-teal) 0%, var(--aurora-blue) 100%);
+    color: var(--nordic-dark);
+    font-weight: 800;
+    padding: 0.9rem 2.2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(0, 229, 195, 0.4);
+    transition: all 0.35s ease;
+}
+
+#s03 .btn-hero-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 229, 195, 0.65);
+}
+
+#s03 .btn-hero-outline {
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 1px;
+    backdrop-filter: blur(4px);
+    transition: all 0.35s ease;
+}
+
+#s03 .btn-hero-outline:hover {
+    background-color: #FFFFFF;
+    color: var(--nordic-dark);
+}
+
+/* ==========================================================================
+   s04 品牌歷程與遠征實績 (左圖右文 ＋ CounterUp2 數據卡片)
+   ========================================================================== */
+#s04 {
+    background-color: var(--ice-white);
+    overflow: hidden;
+    border-top: 3px solid var(--aurora-teal);
+}
+
+#s04 .about-image {
+    position: relative;
+    min-height: 760px;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 3.5rem 2.5rem;
+}
+
+#s04 .about-image-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 19, 32, 0.15) 0%,
+        rgba(6, 19, 32, 0.4) 50%,
+        rgba(6, 19, 32, 0.92) 100%
+    );
+    z-index: 1;
+}
+
+/* 雙層極光流光細框 */
+#s04 .nordic-frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(0, 229, 195, 0.55);
+    pointer-events: none;
+    z-index: 2;
+}
+
+#s04 .nordic-frame::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+#s04 .about-image-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: #FFFFFF;
+    width: 100%;
+}
+
+/* 無重力懸浮羅盤徽章 */
+#s04 .compass-crest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2px solid var(--aurora-teal);
+    background-color: rgba(6, 19, 32, 0.75);
+    color: var(--aurora-teal);
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 0 25px rgba(0, 229, 195, 0.4);
+    animation: floatSlow 4s ease-in-out infinite;
+}
+
+#s04 .brand-year {
+    font-family: var(--serif-font);
+    font-size: 3.4rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--aurora-teal);
+    line-height: 1.1;
+}
+
+#s04 .brand-slogan {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 0.6rem;
+}
+
+#s04 .brand-subtext {
+    font-family: var(--serif-font);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: var(--nordic-gold);
+    margin-top: 0.3rem;
+}
+
+/* 右側品牌介紹 */
+#s04 .about-content {
+    display: flex;
+    align-items: center;
+    padding: 5.5rem 6%;
+}
+
+#s04 .about-subtitle {
+    display: inline-flex;
+    align-items: center;
+    color: #0284C7;
+    border-bottom: 2px solid rgba(0, 229, 195, 0.5);
+    padding-bottom: 0.4rem;
+    font-family: var(--serif-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+#s04 .about-title {
+    font-size: 2.65rem;
+    font-weight: 800;
+    color: var(--nordic-dark);
+    line-height: 1.35;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.25rem;
+}
+
+#s04 .about-title span {
+    color: #0284C7;
+}
+
+#s04 .about-description p {
+    font-size: 1.1rem;
+    line-height: 1.95;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    text-align: justify;
+}
+
+#s04 .about-description strong {
+    color: var(--nordic-dark);
+}
+
+/* 下方四張深海藍 × 極光綠數據卡片 */
+#s04 .achievement-item {
+    background: linear-gradient(145deg, #061320 0%, #0D2137 100%);
+    border: 1px solid rgba(0, 229, 195, 0.35);
+    border-radius: 6px;
+    padding: 2.2rem 1.2rem;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 12px 30px rgba(6, 19, 32, 0.15);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#s04 .achievement-item:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: var(--aurora-teal);
+    box-shadow: 0 18px 38px rgba(0, 229, 195, 0.25);
+}
+
+#s04 .achievement-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 229, 195, 0.45);
+    background-color: rgba(0, 229, 195, 0.1);
+    margin-bottom: 1rem;
+    transition: all 0.35s ease;
+}
+
+#s04 .achievement-item:hover .achievement-icon-box {
+    background-color: var(--aurora-teal);
+}
+
+#s04 .achievement-icon {
+    font-size: 1.5rem;
+    color: var(--aurora-teal);
+    transition: color 0.35s ease;
+}
+
+#s04 .achievement-item:hover .achievement-icon {
+    color: var(--nordic-dark);
+}
+
+#s04 .achievement-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.5rem;
+}
+
+#s04 .achievement-number {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 5px;
+}
+
+#s04 .counter-num {
+    font-family: var(--serif-font);
+    font-size: 2.9rem;
+    font-weight: 700;
+    color: var(--aurora-teal);
+    line-height: 1.1;
+}
+
+#s04 .achievement-unit {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--nordic-gold);
+}
+
+@media (max-width: 767.98px) {
+    #s03 .hero-title { font-size: 2.3rem; }
+    #s03 .carousel-caption { left: 8%; right: 8%; bottom: 15%; }
+    #s04 .about-image { min-height: 400px; }
+    #s04 .about-content { padding: 3rem 1.5rem; }
+    #s04 .about-title { font-size: 1.85rem; }
+}
+/* ==========================================================================
+   s05 三大旅行哲學 (極光流動背景 ＋ 冰川白 3D 翻轉卡片)
+   ========================================================================== */
+#s05 {
+    background: linear-gradient(-45deg, #061320, #0D2B45, #082032, #0A3642);
+    background-size: 400% 400%;
+    animation: auroraFlow 12s ease infinite; /* 極光緩慢流動背景 */
+    padding: 6.5rem 0;
+    border-top: 3px solid var(--aurora-teal);
+    border-bottom: 3px solid var(--aurora-teal);
+}
+
+#s05 .spirit-header {
+    margin-bottom: 4.5rem;
+}
+
+#s05 .spirit-subtitle {
+    font-family: var(--serif-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--aurora-teal);
+    margin-bottom: 0.85rem;
+}
+
+#s05 .spirit-main-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 2px;
+}
+
+#s05 .spirit-main-title span {
+    color: var(--aurora-teal);
+}
+
+#s05 .spirit-title-divider {
+    width: 64px;
+    height: 2px;
+    background-color: var(--aurora-teal);
+    margin: 1.5rem auto 0;
+}
+
+/* 冰川雪白實體卡片，與深海背景形成高對比 */
+#s05 .spirit-card {
+    background-color: var(--ice-white);
+    border: 1px solid rgba(0, 229, 195, 0.5);
+    border-top: 5px solid var(--aurora-teal);
+    border-radius: 6px;
+    padding: 3.4rem 2.2rem;
+    height: 100%;
+    position: relative;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#s05 .spirit-card:hover {
+    transform: translateY(-12px);
+    background-color: #FFFFFF;
+    box-shadow: 0 28px 60px rgba(0, 229, 195, 0.25);
+}
+
+/* 菱形徽章圖示 */
+#s05 .spirit-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border: 2px solid var(--aurora-teal);
+    background-color: var(--nordic-dark);
+    color: var(--aurora-teal);
+    font-size: 1.85rem;
+    transform: rotate(45deg);
+    margin-bottom: 2.2rem;
+    box-shadow: 0 8px 20px rgba(6, 19, 32, 0.25);
+    transition: all 0.4s ease;
+}
+
+#s05 .spirit-icon-wrapper i {
+    transform: rotate(-45deg);
+}
+
+#s05 .spirit-card:hover .spirit-icon-wrapper {
+    background-color: var(--aurora-teal);
+    color: var(--nordic-dark);
+    transform: rotate(225deg); /* 懸停時菱形框旋轉半圈炫技 */
+}
+
+#s05 .spirit-card:hover .spirit-icon-wrapper i {
+    transform: rotate(-225deg); /* 圖示同步轉回正向 */
+}
+
+#s05 .spirit-en-label {
+    font-family: var(--serif-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #0284C7;
+    margin-bottom: 0.45rem;
+}
+
+#s05 .spirit-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--nordic-dark);
+    letter-spacing: 1.5px;
+}
+
+#s05 .spirit-card-divider {
+    width: 40px;
+    height: 2px;
+    background-color: #0284C7;
+    margin: 1.25rem auto;
+}
+
+#s05 .spirit-desc {
+    font-size: 1.05rem;
+    line-height: 1.95;
+    color: var(--text-muted);
+    text-align: justify;
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   s06 經營理念 (與 s04 形成「左文右圖」對角線交錯設計)
+   ========================================================================== */
+#s06 {
+    background-color: var(--ice-white);
+    overflow: hidden;
+}
+
+#s06 .philosophy-content {
+    display: flex;
+    align-items: center;
+    padding: 5.5rem 6%;
+}
+
+#s06 .philosophy-subtitle {
+    display: inline-flex;
+    align-items: center;
+    color: #0284C7;
+    border-bottom: 2px solid rgba(0, 229, 195, 0.5);
+    padding-bottom: 0.4rem;
+    font-family: var(--serif-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+#s06 .philosophy-title {
+    font-size: 2.65rem;
+    font-weight: 800;
+    color: var(--nordic-dark);
+    line-height: 1.35;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.25rem;
+}
+
+#s06 .philosophy-title span {
+    color: #0284C7;
+}
+
+#s06 .philosophy-description p {
+    font-size: 1.1rem;
+    line-height: 1.95;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    text-align: justify;
+}
+
+#s06 .btn-nordic-more {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #061320 0%, #0D2137 100%);
+    color: var(--aurora-teal);
+    border: 1px solid var(--aurora-teal);
+    padding: 0.9rem 2.2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(6, 19, 32, 0.15);
+    transition: all 0.35s ease;
+}
+
+#s06 .btn-nordic-more:hover {
+    background: var(--aurora-teal);
+    color: var(--nordic-dark);
+    transform: translateY(-3px);
+}
+
+#s06 .philosophy-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    border-left: 4px solid var(--nordic-dark);
+    border-radius: 6px;
+    padding: 2.2rem 2rem;
+    height: 100%;
+    box-shadow: 0 10px 30px rgba(6, 19, 32, 0.05);
+    transition: all 0.35s ease;
+}
+
+#s06 .philosophy-card:hover {
+    transform: translateY(-6px);
+    border-left-color: var(--aurora-teal);
+    box-shadow: 0 16px 36px rgba(6, 19, 32, 0.12);
+}
+
+#s06 .philosophy-card .card-num {
+    font-family: var(--serif-font);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #0284C7;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+
+#s06 .philosophy-card .card-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--nordic-dark);
+    margin-bottom: 0.85rem;
+}
+
+#s06 .philosophy-card .card-desc {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    text-align: justify;
+    margin-bottom: 0;
+}
+
+/* 右側圖片容器（加入滑鼠懸停緩慢放大特效） */
+#s06 .philosophy-image {
+    position: relative;
+    min-height: 780px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 3.5rem;
+}
+
+#s06 .philosophy-bg-zoom {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+}
+
+#s06 .philosophy-image:hover .philosophy-bg-zoom {
+    transform: scale(1.08); /* 滑鼠移到右圖時緩慢推進 */
+}
+
+#s06 .philosophy-image-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 19, 32, 0.1) 0%,
+        rgba(6, 19, 32, 0.3) 55%,
+        rgba(6, 19, 32, 0.88) 100%
+    );
+    z-index: 1;
+}
+
+#s06 .nordic-frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(0, 229, 195, 0.55);
+    pointer-events: none;
+    z-index: 2;
+}
+
+#s06 .philosophy-image-badge {
+    position: relative;
+    z-index: 3;
+    border-left: 3px solid var(--aurora-teal);
+    padding-left: 1.25rem;
+}
+
+#s06 .philosophy-image-badge .badge-en {
+    font-family: var(--serif-font);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: var(--aurora-teal);
+    margin-bottom: 0.3rem;
+}
+
+#s06 .philosophy-image-badge .badge-zh {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+}
+
+@media (max-width: 767.98px) {
+    #s06 .philosophy-image { min-height: 380px; padding: 2.5rem 2rem; }
+    #s06 .philosophy-content { padding: 3rem 1.5rem; }
+    #s06 .philosophy-title { font-size: 1.85rem; }
+}
+/* ==========================================================================
+   s07 歐洲專業導遊陣容 (彈跳進場動畫 ＋ 照片色彩喚醒互動)
+   ========================================================================== */
+#s07 {
+    background: linear-gradient(180deg, #061320 0%, #0D2137 100%);
+    padding: 6.5rem 0;
+    border-top: 3px solid var(--aurora-teal);
+    border-bottom: 3px solid var(--aurora-teal);
+}
+
+#s07 .faculty-header {
+    margin-bottom: 4.5rem;
+}
+
+#s07 .faculty-subtitle {
+    font-family: var(--serif-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--aurora-teal);
+    margin-bottom: 0.85rem;
+}
+
+#s07 .faculty-main-title {
+    font-size: 2.65rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+#s07 .faculty-main-title span {
+    color: var(--aurora-teal);
+}
+
+#s07 .faculty-lead-desc {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+#s07 .faculty-title-divider {
+    width: 64px;
+    height: 2px;
+    background-color: var(--aurora-teal);
+    margin: 1.6rem auto 0;
+}
+
+/* 導遊名片卡片（冰川雪白實體卡片，跳出深藍背景） */
+#s07 .faculty-card {
+    display: flex;
+    background-color: var(--ice-white);
+    border: 1px solid rgba(0, 229, 195, 0.5);
+    border-top: 4px solid var(--aurora-teal);
+    border-radius: 6px;
+    padding: 1.75rem;
+    height: 100%;
+    gap: 1.75rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#s07 .faculty-card:hover {
+    transform: translateY(-10px);
+    background-color: #FFFFFF;
+    box-shadow: 0 28px 60px rgba(0, 229, 195, 0.25);
+}
+
+/* 左側導遊人像框（加入冷色調微濾鏡，滑鼠移入瞬間喚醒全彩並微幅放大） */
+#s07 .faculty-photo-box {
+    flex: 0 0 185px;
+    min-height: 250px;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center top;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(6, 19, 32, 0.15);
+    display: flex;
+    align-items: flex-end;
+    filter: saturate(0.8);
+    transition: all 0.5s ease;
+}
+
+#s07 .faculty-card:hover .faculty-photo-box {
+    filter: saturate(1.15);
+    transform: scale(1.03);
+}
+
+#s07 .faculty-role-badge {
+    width: 100%;
+    background-color: rgba(6, 19, 32, 0.92);
+    color: var(--aurora-teal);
+    font-family: var(--serif-font);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+    padding: 0.55rem 0.4rem;
+    border-top: 1px solid rgba(0, 229, 195, 0.45);
+}
+
+#s07 .faculty-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#s07 .faculty-degree {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0284C7;
+    margin-bottom: 0.35rem;
+}
+
+#s07 .faculty-name {
+    font-family: var(--serif-font);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--nordic-dark);
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(2, 132, 199, 0.25);
+}
+
+#s07 .faculty-bio {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 0.95rem;
+}
+
+#s07 .faculty-skills {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+#s07 .faculty-skills li {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.65;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#s07 .faculty-skills li i {
+    color: #0284C7;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   s08 冰島極光旗艦行程方案 (保留 dl / dt / dd 定義清單結構)
+   ========================================================================== */
+#s08 {
+    background-color: var(--ice-white);
+    overflow: hidden;
+}
+
+#s08 .course-content {
+    display: flex;
+    align-items: center;
+    padding: 5.5rem 6%;
+}
+
+#s08 .course-subtitle {
+    font-family: var(--serif-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #0284C7;
+}
+
+#s08 .course-main-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--nordic-dark);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+#s08 .course-main-title span {
+    color: #0284C7;
+}
+
+#s08 .course-lead-desc {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    text-align: justify;
+}
+
+#s08 .course-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+#s08 .course-tag {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(0, 229, 195, 0.14);
+    color: var(--nordic-dark);
+    border: 1px solid rgba(2, 132, 199, 0.35);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+}
+
+#s08 .course-tag i {
+    color: #0284C7;
+}
+
+#s08 .course-banner {
+    background: linear-gradient(90deg, #061320 0%, #0D2B45 100%);
+    color: var(--aurora-teal);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0.85rem 1.4rem;
+    border-left: 4px solid var(--aurora-teal);
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(6, 19, 32, 0.15);
+}
+
+#s08 .course-dl > dt {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--nordic-dark);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(6, 19, 32, 0.08);
+    display: flex;
+    align-items: flex-start;
+}
+
+#s08 .course-dl > dt i {
+    color: #0284C7;
+    margin-top: 4px;
+    width: 18px;
+}
+
+#s08 .course-dl > dd {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(6, 19, 32, 0.08);
+}
+
+#s08 .course-checklist {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+#s08 .course-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 0.45rem;
+    font-weight: 500;
+}
+
+#s08 .course-checklist li i {
+    color: #0284C7;
+    margin-top: 4px;
+    font-size: 0.9rem;
+}
+
+#s08 .highlight-hours {
+    font-family: var(--serif-font);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0284C7;
+}
+
+#s08 .nested-resource-box {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+}
+
+#s08 .nested-resource-box dt {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--nordic-dark);
+    margin-bottom: 0.45rem;
+}
+
+#s08 .nested-resource-box dd {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+}
+
+/* 底部團費與早鳥預約卡片 */
+#s08 .course-price-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, #061320 0%, #0D2B45 100%);
+    border: 1px solid var(--aurora-teal);
+    border-radius: 6px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 14px 32px rgba(6, 19, 32, 0.2);
+}
+
+#s08 .price-label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.25rem;
+}
+
+#s08 .price-original {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: line-through;
+    margin-left: 8px;
+}
+
+#s08 .price-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 0.35rem;
+}
+
+#s08 .price-amount .currency,
+#s08 .price-amount .number {
+    font-family: var(--serif-font);
+    font-weight: 700;
+    color: var(--aurora-teal);
+}
+
+#s08 .price-amount .number {
+    font-size: 2.65rem;
+    line-height: 1;
+}
+
+#s08 .price-amount .unit {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+#s08 .price-note {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#s08 .price-note i {
+    color: var(--aurora-teal);
+}
+
+#s08 .btn-enroll {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--aurora-teal) 0%, var(--aurora-blue) 100%);
+    color: var(--nordic-dark);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 0.9rem 1.8rem;
+    border-radius: 4px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 229, 195, 0.35);
+    transition: all 0.3s ease;
+}
+
+#s08 .btn-enroll:hover {
+    background: #FFFFFF;
+    color: var(--nordic-dark);
+    transform: translateY(-3px);
+}
+
+#s08 .action-subtext {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 0.45rem;
+}
+
+/* 右側冰川秘境形象圖片區 */
+#s08 .course-image {
+    position: relative;
+    min-height: 820px;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 3.5rem;
+}
+
+#s08 .course-image-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 19, 32, 0.1) 0%,
+        rgba(6, 19, 32, 0.35) 55%,
+        rgba(6, 19, 32, 0.9) 100%
+    );
+    z-index: 1;
+}
+
+#s08 .nordic-frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(0, 229, 195, 0.55);
+    pointer-events: none;
+    z-index: 2;
+}
+
+#s08 .course-image-caption {
+    position: relative;
+    z-index: 3;
+    color: #FFFFFF;
+    padding: 1rem;
+}
+
+#s08 .caption-en {
+    font-family: var(--serif-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--aurora-teal);
+    margin-bottom: 0.6rem;
+}
+
+#s08 .caption-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+}
+
+#s08 .caption-divider {
+    width: 56px;
+    height: 2px;
+    background-color: var(--aurora-teal);
+    margin-bottom: 1rem;
+}
+
+#s08 .caption-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 575.98px) {
+#s07 .faculty-card { flex-direction: column; }
+#s07 .faculty-photo-box { flex: none; width: 100%; height: 280px; }
+#s08 .course-image { min-height: 400px; }
+#s08 .course-content { padding: 3rem 1.5rem; }
+}
+/* ==========================================================================
+   s09 地圖與線上參團報名表單
+   ========================================================================== */
+#s09 {
+    background: linear-gradient(180deg, #061320 0%, #0D2137 100%);
+    padding: 6.5rem 0;
+    border-top: 3px solid var(--aurora-teal);
+}
+
+#s09 .contact-header { margin-bottom: 4.5rem; }
+#s09 .contact-subtitle {
+    font-family: var(--serif-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--aurora-teal);
+    margin-bottom: 0.85rem;
+}
+#s09 .contact-main-title {
+    font-size: 2.65rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+#s09 .contact-main-title span { color: var(--aurora-teal); }
+#s09 .contact-lead-desc {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 760px;
+    margin: 0 auto;
+}
+#s09 .contact-title-divider {
+    width: 64px;
+    height: 2px;
+    background-color: var(--aurora-teal);
+    margin: 1.6rem auto 0;
+}
+
+#s09 .campus-map-wrapper {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 229, 195, 0.45);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+#s09 .map-frame {
+    flex: 1;
+    display: flex;
+    border-bottom: 2px solid var(--aurora-teal);
+}
+#s09 .campus-info-box {
+    padding: 1.8rem 2rem;
+    background-color: rgba(6, 19, 32, 0.92);
+}
+#s09 .campus-badge {
+    font-family: var(--serif-font);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--aurora-teal);
+    margin-bottom: 0.35rem;
+}
+#s09 .campus-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+}
+#s09 .campus-details {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+#s09 .campus-details li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.55rem;
+}
+#s09 .campus-details li i {
+    color: var(--aurora-teal);
+    margin-top: 4px;
+    width: 16px;
+}
+
+/* 右側冰川雪白實體報名表單卡 */
+#s09 .consult-card {
+    background-color: var(--ice-white);
+    border: 1px solid rgba(0, 229, 195, 0.6);
+    border-top: 5px solid var(--aurora-teal);
+    border-radius: 6px;
+    padding: 3rem 2.8rem;
+    height: 100%;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+#s09 .consult-en {
+    font-family: var(--serif-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #0284C7;
+    margin-bottom: 0.35rem;
+}
+#s09 .consult-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--nordic-dark);
+}
+#s09 .consult-divider {
+    width: 48px;
+    height: 2px;
+    background-color: #0284C7;
+    margin: 1rem auto 1.8rem;
+}
+#s09 .form-label {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--nordic-dark);
+}
+#s09 .form-label i { color: #0284C7; }
+#s09 .academy-input,
+#s09 .academy-select {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(6, 19, 32, 0.2);
+    border-radius: 4px;
+    padding: 0.78rem 1rem;
+    font-size: 1rem;
+}
+#s09 .academy-input:focus,
+#s09 .academy-select:focus {
+    border-color: #0284C7;
+    box-shadow: 0 0 0 0.2rem rgba(0, 229, 195, 0.28);
+}
+#s09 .btn-consult-submit {
+    background: linear-gradient(135deg, #061320 0%, #0D2B45 100%);
+    color: var(--aurora-teal);
+    border: 1px solid var(--aurora-teal);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(6, 19, 32, 0.2);
+    transition: all 0.35s ease;
+}
+#s09 .btn-consult-submit:hover {
+    background: var(--aurora-teal);
+    color: var(--nordic-dark);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   s10 徵才區塊 (雙欄對稱招募視窗)
+   ========================================================================== */
+#s10 {
+    background-color: var(--ice-white);
+    padding-top: 6rem;
+    overflow: hidden;
+    border-top: 3px solid var(--aurora-teal);
+}
+#s10 .career-header { margin-bottom: 4.5rem; }
+#s10 .career-subtitle {
+    font-family: var(--serif-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #0284C7;
+    margin-bottom: 0.85rem;
+}
+#s10 .career-main-title {
+    font-size: 2.65rem;
+    font-weight: 800;
+    color: var(--nordic-dark);
+    margin-bottom: 1rem;
+}
+#s10 .career-main-title span { color: #0284C7; }
+#s10 .career-lead-desc {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    max-width: 760px;
+    margin: 0 auto;
+}
+#s10 .career-title-divider {
+    width: 64px;
+    height: 2px;
+    background-color: #0284C7;
+    margin: 1.6rem auto 0;
+}
+
+#s10 .career-panel {
+    position: relative;
+    min-height: 500px;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    align-items: center;
+    padding: 3.5rem;
+}
+#s10 .career-panel-left {
+    justify-content: flex-end;
+    border-right: 1px solid rgba(0, 229, 195, 0.35);
+}
+#s10 .career-panel-right { justify-content: flex-start; }
+#s10 .career-panel-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(6, 19, 32, 0.45) 0%, rgba(6, 19, 32, 0.7) 100%);
+    z-index: 1;
+}
+#s10 .career-info-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 540px;
+    background-color: rgba(6, 19, 32, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 229, 195, 0.6);
+    border-top: 4px solid var(--aurora-teal);
+    border-radius: 6px;
+    padding: 2.5rem 2.3rem;
+    color: #FFFFFF;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    transition: all 0.35s ease;
+}
+#s10 .career-info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 60px rgba(0, 229, 195, 0.25);
+}
+#s10 .career-badge {
+    display: inline-block;
+    background-color: rgba(0, 229, 195, 0.16);
+    color: var(--aurora-teal);
+    border: 1px solid rgba(0, 229, 195, 0.45);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0.3rem 0.85rem;
+    border-radius: 4px;
+    margin-bottom: 0.85rem;
+}
+#s10 .career-job-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 0.25rem;
+}
+#s10 .career-job-en {
+    font-family: var(--serif-font);
+    font-size: 0.82rem;
+    letter-spacing: 2.5px;
+    color: var(--aurora-teal);
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(0, 229, 195, 0.25);
+}
+#s10 .career-job-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.75rem;
+}
+#s10 .career-job-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 0.75rem;
+}
+#s10 .career-job-list li i {
+    color: var(--aurora-teal);
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+#s10 .career-job-list li strong { color: var(--aurora-teal); }
+#s10 .btn-career-apply {
+    display: inline-flex;
+    align-items: center;
+    background-color: transparent;
+    color: var(--aurora-teal);
+    border: 1px solid var(--aurora-teal);
+    padding: 0.75rem 1.8rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+#s10 .btn-career-apply:hover {
+    background-color: var(--aurora-teal);
+    color: var(--nordic-dark);
+}
+
+/* ==========================================================================
+   s11 官網頁尾 Footer
+   ========================================================================== */
+#s11 {
+    background-color: #040C14;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 4.5rem 0 2.5rem;
+    border-top: 3px solid var(--aurora-teal);
+}
+#s11 .footer-heading {
+    font-family: var(--serif-font);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--aurora-teal);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(0, 229, 195, 0.25);
+}
+#s11 .footer-links,
+#s11 .footer-contact {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+#s11 .footer-links li { margin-bottom: 0.6rem; }
+#s11 .footer-links li a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+#s11 .footer-links li a:hover {
+    color: var(--aurora-teal);
+    padding-left: 5px;
+}
+#s11 .footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 0.65rem;
+}
+#s11 .footer-contact li i { color: var(--aurora-teal); margin-top: 4px; }
+#s11 .portal-nav .nav-link {
+    background-color: rgba(6, 19, 32, 0.9);
+    color: var(--aurora-teal);
+    border: 1px solid rgba(0, 229, 195, 0.4);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.85rem;
+    margin-right: 0.5rem;
+    transition: all 0.25s ease;
+}
+#s11 .portal-nav .nav-link:hover {
+    background-color: var(--aurora-teal);
+    color: var(--nordic-dark);
+}
+#s11 .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.88rem;
+}
+
+@media (max-width: 991.98px) {
+    #s10 .career-panel { justify-content: center; padding: 3rem 1.5rem; }
+    #s10 .career-panel-left { border-right: none; border-bottom: 2px solid var(--aurora-teal); }
+}
